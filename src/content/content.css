@@ -1,0 +1,16 @@
+/*
+ * TubePreview — content.css
+ * This file is intentionally minimal. ALL widget styles live inside content.js
+ * as Shadow DOM <style> injection to prevent CSS leakage into YouTube's DOM.
+ *
+ * This file only handles the host element positioning (required by manifest
+ * content_scripts.css injection before Shadow DOM is attached).
+ */
+
+#tubepreview-root {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2147483647;
+  pointer-events: none; /* Shadow DOM children handle their own events */
+}

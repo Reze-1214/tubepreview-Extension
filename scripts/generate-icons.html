@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<!--
+  TubePreview — Icon Generator
+  Open this file in Chrome (file:// is fine).
+  It will auto-download icon16.png, icon48.png, icon128.png
+  into your Downloads folder. Move them to src/assets/icons/.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TubePreview Icon Generator</title>
+  <style>
+    body { background: #0f172a; color: #e4e4e7; font-family: monospace; padding: 24px; }
+    canvas { border: 1px solid #27272a; margin: 8px; }
+    #log { margin-top: 16px; font-size: 12px; color: #52525b; }
+  </style>
+</head>
+<body>
+  <h2 style="color:#ff0000;">▶ TubePreview Icon Generator</h2>
+  <p>Generating icons... check your Downloads folder.</p>
+  <div id="canvases"></div>
+  <div id="log"></div>
+
+  <script>
+    const SIZES = [16, 48, 128];
+    const log = document.getElementById('log');
+
+    function drawIcon(ctx, size) {
+      const s = size;
+      ctx.clearRect(0, 0, s, s);
+
+      // Background circle
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      ctx.arc(s/2, s/2, s/2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Red rounded rect (YouTube play button body)
+      const rx = s * 0.16, ry = s * 0.28, rw = s * 0.68, rh = s * 0.44, corner = s * 0.09;
+      ctx.fillStyle = '#ff0000';
+      ctx.beginPath();
+      ctx.moveTo(rx + corner, ry);
+      ctx.lineTo(rx + rw - corner, ry);
+      ctx.quadraticCurveTo(rx + rw, ry, rx + rw, ry + corner);
+      ctx.lineTo(rx + rw, ry + rh - corner);
+      ctx.quadraticCurveTo(rx + rw, ry + rh, rx + rw - corner, ry + rh);
+      ctx.lineTo(rx + corner, ry + rh);
+      ctx.quadraticCurveTo(rx, ry + rh, rx, ry + rh - corner);
+      ctx.lineTo(rx, ry + corner);
+      ctx.quadraticCurveTo(rx, ry, rx + corner, ry);
+      ctx.closePath();
+      ctx.fill();
+
+      // White play triangle
+      const cx = s * 0.5, cy = s * 0.5;
+      const th = s * 0.28, tw = s * 0.26;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.moveTo(cx - tw * 0.4, cy - th / 2);
+      ctx.lineTo(cx - tw * 0.4, cy + th / 2);
+      ctx.lineTo(cx + tw * 0.7, cy);
+      ctx.closePath();
+      ctx.fill();
+
+      // Cyan indicator dot (bottom-right) — only for sizes >= 48
+      if (s >= 48) {
+        const dotR = s * 0.09;
+        const dotX = s * 0.78, dotY = s * 0.78;
+        ctx.fillStyle = '#06b6d4';
+        ctx.beginPath();
+        ctx.arc(dotX, dotY, dotR, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath();
+        ctx.arc(dotX, dotY, dotR * 0.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function download(canvas, filename) {
+      canvas.toBlob((blob) => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+        log.innerHTML += `<div>✓ Downloaded: <strong>${filename}</strong></div>`;
+      }, 'image/png');
+    }
+
+    const container = document.getElementById('canvases');
+
+    SIZES.forEach((size, i) => {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      canvas.title = `${size}x${size}`;
+      // Scale up for visibility
+      canvas.style.width = Math.max(size, 64) + 'px';
+      canvas.style.height = Math.max(size, 64) + 'px';
+      canvas.style.imageRendering = 'pixelated';
+      container.appendChild(canvas);
+
+      const ctx = canvas.getContext('2d');
+      drawIcon(ctx, size);
+
+      // Stagger downloads to avoid browser blocking
+      setTimeout(() => download(canvas, `icon${size}.png`), i * 300);
+    });
+  </script>
+</body>
+</html>

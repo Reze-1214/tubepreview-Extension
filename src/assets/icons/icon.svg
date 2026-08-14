@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Background circle -->
+  <circle cx="64" cy="64" r="64" fill="#0f172a"/>
+  <!-- Red play button shape (YouTube-ish rounded rect) -->
+  <rect x="20" y="36" width="88" height="56" rx="12" ry="12" fill="#ff0000"/>
+  <!-- White play triangle -->
+  <polygon points="52,46 52,82 90,64" fill="#ffffff"/>
+  <!-- TubePreview "eye" indicator dot — small cyan dot bottom-right -->
+  <circle cx="96" cy="92" r="10" fill="#06b6d4"/>
+  <circle cx="96" cy="92" r="5" fill="#0f172a"/>
+</svg>

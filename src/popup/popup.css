@@ -1,0 +1,87 @@
+/* TubePreview — Popup Styles */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #0f172a;
+  color: #e4e4e7;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  min-width: 240px;
+  max-width: 240px;
+}
+
+.popup { display: flex; flex-direction: column; }
+
+/* ── Header ── */
+.popup-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: #18181b;
+  border-bottom: 1px solid #27272a;
+}
+.popup-logo {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #ff0000;
+  text-transform: uppercase;
+}
+.popup-version {
+  font-size: 10px;
+  color: #52525b;
+  font-family: 'SF Mono', 'Fira Code', monospace;
+}
+
+/* ── Section ── */
+.popup-section {
+  padding: 12px 14px;
+}
+.divider {
+  border: none;
+  border-top: 1px solid #27272a;
+}
+
+/* ── Desc ── */
+.popup-desc {
+  font-size: 11px;
+  color: #71717a;
+  line-height: 1.6;
+}
+
+/* ── How to use ── */
+.how-title {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #52525b;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.how-list {
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.how-list li {
+  font-size: 11px;
+  color: #a1a1aa;
+  line-height: 1.4;
+}
+.how-list strong { color: #e4e4e7; }
+
+/* ── Footer ── */
+.popup-footer {
+  padding: 10px 14px;
+  background: #18181b;
+  text-align: center;
+}
+.footer-free {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #22c55e;
+  text-transform: uppercase;
+}
